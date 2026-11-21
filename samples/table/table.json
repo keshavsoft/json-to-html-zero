@@ -1,0 +1,42 @@
+{
+  "tagName": "table",
+  "attributes": {
+    "class": "table table-striped table-bordered"
+  },
+  "children": [
+    {
+      "tagName": "thead",
+      "children": [
+        {
+          "tagName": "tr",
+          "children": [
+            { "tagName": "th", "textContent": "ID" },
+            { "tagName": "th", "textContent": "Product" },
+            { "tagName": "th", "textContent": "Status" }
+          ]
+        }
+      ]
+    },
+    {
+      "tagName": "tbody",
+      "children": [
+        {
+          "tagName": "tr",
+          "children": [
+            { "tagName": "td", "textContent": "101" },
+            { "tagName": "td", "textContent": "Stainless Bolt" },
+            { "tagName": "td", "textContent": "In Stock" }
+          ]
+        },
+        {
+          "tagName": "tr",
+          "children": [
+            { "tagName": "td", "textContent": "102" },
+            { "tagName": "td", "textContent": "Hex Nut" },
+            { "tagName": "td", "textContent": "Pending" }
+          ]
+        }
+      ]
+    }
+  ]
+}

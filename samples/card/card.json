@@ -1,0 +1,33 @@
+{
+  "tagName": "div",
+  "attributes": {
+    "class": "card shadow-sm p-3 mb-3 bg-white rounded"
+  },
+  "children": [
+    {
+      "tagName": "div",
+      "attributes": { "class": "card-body" },
+      "children": [
+        {
+          "tagName": "h5",
+          "attributes": { "class": "card-title text-primary" },
+          "textContent": "Analytics Dashboard"
+        },
+        {
+          "tagName": "p",
+          "attributes": { "class": "card-text text-muted" },
+          "textContent": "High performance zero-dependency declarative component."
+        },
+        {
+          "tagName": "button",
+          "attributes": {
+            "type": "button",
+            "class": "btn btn-primary",
+            "disabled": false
+          },
+          "textContent": "View Details"
+        }
+      ]
+    }
+  ]
+}

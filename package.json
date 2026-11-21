@@ -1,0 +1,54 @@
+{
+  "name": "json-to-html-zero",
+  "version": "1.0.0",
+  "description": "Zero-dependency physical and static JSON specification to HTML5 compiler. High-speed AST tree walker without JSDOM or Virtual DOM.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "bin": {
+    "json-to-html-zero": "bin/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./v1": "./src/v1/index.js",
+    "./v2": "./src/v2/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "bin",
+    "samples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "sample:table": "node samples/table/build.js",
+    "sample:card": "node samples/card/build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/json-to-html-zero.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keshavsoft/json-to-html-zero/issues"
+  },
+  "homepage": "https://keshavsoft.github.io/json-to-html-zero/",
+  "keywords": [
+    "json-to-html",
+    "declarative-html",
+    "zero-dependency",
+    "ast-compiler",
+    "static-html",
+    "keshavsoft"
+  ],
+  "author": "KeshavSoft",
+  "license": "MIT",
+  "dependencies": {}
+}
