@@ -1,6 +1,6 @@
 {
   "name": "json-to-html-zero",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "description": "Zero-dependency physical and static JSON specification to HTML5 compiler. High-speed AST tree walker without JSDOM or Virtual DOM.",
   "publishConfig": {
     "access": "public"
@@ -30,7 +30,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "sample:table": "node samples/table/build.js",
-    "sample:card": "node samples/card/build.js"
+    "sample:card": "node samples/card/build.js",
+    "sample:v2": "node samples/v2/build.js"
   },
   "repository": {
     "type": "git",
