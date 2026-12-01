@@ -1,0 +1,16 @@
+{
+  "tagName": "main",
+  "attributes": {
+    "class": "example-page"
+  },
+  "children": [
+    {
+      "tagName": "h1",
+      "textContent": "JSON to HTML Zero V3"
+    },
+    {
+      "tagName": "p",
+      "textContent": "A JSON specification compiled into static HTML."
+    }
+  ]
+}
