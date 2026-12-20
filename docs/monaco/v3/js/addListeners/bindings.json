@@ -1,0 +1,17 @@
+[
+  {
+    "event": "click",
+    "selector": "#injectMenuBtnId",
+    "action": "injectMenuAction"
+  },
+  {
+    "event": "click",
+    "selector": "#convertBtnId",
+    "action": "convertAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyBtnId",
+    "action": "copyAction"
+  }
+]

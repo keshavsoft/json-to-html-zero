@@ -3,44 +3,48 @@ import addListeners from "./addListeners/index.js";
 import actions from "./addListeners/actions.js";
 
 const SAMPLE_SPEC = {
-    tagName: "div",
-    classList: ["card", "shadow-sm"],
+    tagName: "html",
+    attributes: { lang: "en" },
     children: [
         {
-            tagName: "div",
-            classList: ["card-body"],
+            tagName: "head",
             children: [
-                { tagName: "h2", classList: ["h5", "card-title"], textContent: "json-to-html-zero Live Render" },
-                { tagName: "p", classList: ["card-text", "text-muted"], textContent: "Compiled as a static HTML5 string first, then rendered inside an isolated iframe." },
+                { tagName: "meta", attributes: { charset: "utf-8" } },
+                { tagName: "meta", attributes: { name: "viewport", content: "width=device-width, initial-scale=1" } },
+                { tagName: "title", textContent: "json-to-html-zero · Full HTML" },
                 {
-                    tagName: "table",
-                    classList: ["table", "table-sm", "table-bordered", "mb-0"],
-                    children: [
-                        {
-                            tagName: "thead",
-                            children: [
-                                {
-                                    tagName: "tr",
-                                    children: [
-                                        { tagName: "th", textContent: "Feature" },
-                                        { tagName: "th", textContent: "Status" }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            tagName: "tbody",
-                            children: [
-                                {
-                                    tagName: "tr",
-                                    children: [
-                                        { tagName: "td", textContent: "Zero DOM compilation" },
-                                        { tagName: "td", textContent: "Active" }
-                                    ]
-                                }
-                            ]
-                        }
-                    ]
+                    tagName: "link",
+                    attributes: {
+                        href: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+                        rel: "stylesheet"
+                    }
+                },
+                {
+                    tagName: "link",
+                    attributes: {
+                        href: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
+                        rel: "stylesheet"
+                    }
+                }
+            ]
+        },
+        {
+            tagName: "body",
+            classList: ["bg-light", "p-4"],
+            children: [
+                { tagName: "h1", classList: ["display-6"], textContent: "Heading 1 — Full HTML5 Document" },
+                { tagName: "h2", classList: ["h4", "text-muted"], textContent: "Heading 2 — Built purely from JSON with CDNs and footer scripts" },
+                {
+                    tagName: "script",
+                    attributes: {
+                        src: "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+                    }
+                },
+                {
+                    tagName: "script",
+                    attributes: {
+                        src: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+                    }
                 }
             ]
         }

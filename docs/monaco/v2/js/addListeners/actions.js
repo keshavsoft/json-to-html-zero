@@ -27,10 +27,10 @@ const convertAction = () => {
 
     try {
         const parsed = JSON.parse(context.jsonEditor.getValue());
-        const html = window.ks.jsonToHtml.returnString(parsed);
+        const html = `<!doctype html>\n${window.ks.jsonToHtml.returnString(parsed)}\n`;
         context.htmlEditor.setValue(html);
         if (context.previewFrame) {
-            context.previewFrame.srcdoc = wrapForPreview(html);
+            context.previewFrame.srcdoc = html;
         }
         if (jsonStatusEl) jsonStatusEl.textContent = "Valid JSON";
         if (htmlStatusEl) htmlStatusEl.textContent = `${html.split("\n").length} lines`;
