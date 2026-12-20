@@ -37,9 +37,11 @@ export const specToHtml = ({ inSpec, inIndent = 0 } = {}) => {
     const spaces = ' '.repeat(localIndent);
     const tagName = (localSpec.tagName || 'div').toLowerCase();
 
-    // 1. Build Attribute Dictionary
+    // 1. Build Attribute Dictionary (shallow copy to avoid mutating caller specs)
     let attrStr = '';
-    const attrs = localSpec.attributes || {};
+    const attrs = localSpec.attributes && typeof localSpec.attributes === 'object'
+        ? { ...localSpec.attributes }
+        : {};
 
     // Support classList shortcut if present
     if (localSpec.classList && !attrs.class) {

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { returnString as v1Compile } from '../src/v1/index.js';
 import { returnString as v2Compile } from '../src/v2/index.js';
+import { returnString as v3Compile } from '../src/v3/index.js';
 
 test('v1: Basic element and children compilation', () => {
     const spec = {
@@ -76,4 +77,26 @@ test('v2: Array of specification nodes', () => {
     const html = v2Compile(specs);
     assert.match(html, /<span>Item 1<\/span>/);
     assert.match(html, /<span>Item 2<\/span>/);
+});
+
+test('v3: rawHtml slot, non-mutating classList, and globalThis.ks.jsonToHtml', () => {
+    const rawHtml = v3Compile({
+        tagName: 'div',
+        rawHtml: '<strong>Trusted</strong>'
+    });
+    assert.equal(rawHtml, '<div><strong>Trusted</strong></div>');
+
+    const attrs = Object.freeze({ id: 'card' });
+    const spec = Object.freeze({
+        tagName: 'section',
+        classList: ['card', 'shadow-sm'],
+        attributes: attrs,
+        textContent: 'Ready'
+    });
+    const sectionHtml = v3Compile(spec);
+    assert.equal(sectionHtml, '<section id="card" class="card shadow-sm">Ready</section>');
+    assert.equal(attrs.class, undefined);
+
+    assert.equal(typeof globalThis.ks?.jsonToHtml?.returnString, 'function');
+    assert.equal(globalThis.ks.jsonToHtml.meta.version, 'v3');
 });

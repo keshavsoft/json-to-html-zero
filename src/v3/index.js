@@ -1,4 +1,5 @@
 import meta from "./meta.js";
+import registerGlobal from "./registerGlobal.js";
 import specToHtml from "./compiler/specToHtml.js";
 
 export const returnString = (inSpec, inIndent = 0) => {
@@ -7,6 +8,8 @@ export const returnString = (inSpec, inIndent = 0) => {
     }
     return specToHtml({ inSpec, inIndent });
 };
+
+registerGlobal(returnString);
 
 export const jsonToHtml = returnString;
 export { meta, specToHtml };

@@ -1,10 +1,10 @@
-# @keshavsoft/json-to-html-zero
+# json-to-html-zero
 
 Zero-dependency physical and static JSON specification to HTML5 compiler.
 
 A pure JavaScript Abstract Syntax Tree (AST) recursive compiler that transforms declarative JSON specifications into clean, standards-compliant HTML5 strings without JSDOM, Virtual DOM, or external dependencies.
 
-[![npm version](https://img.shields.io/npm/v/@keshavsoft/json-to-html-zero.svg)](https://www.npmjs.com/package/@keshavsoft/json-to-html-zero)
+[![npm version](https://img.shields.io/npm/v/json-to-html-zero.svg)](https://www.npmjs.com/package/json-to-html-zero)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
 [![Live Demo](https://img.shields.io/badge/Live-Demo%20%26%20Showcase-emerald.svg)](https://keshavsoft.github.io/json-to-html-zero/)
@@ -67,13 +67,13 @@ By treating declarative JSON specifications as an Abstract Syntax Tree, it seria
 
 ```bash
 # Compile a JSON spec into an HTML file
-npx @keshavsoft/json-to-html-zero table.json table.html
+npx json-to-html-zero table.json table.html
 
 # Compile with 2-space indentation
-npx @keshavsoft/json-to-html-zero spec.json --indent=2
+npx json-to-html-zero spec.json --indent=2
 
 # Output directly to stdout
-npx @keshavsoft/json-to-html-zero card.json
+npx json-to-html-zero card.json
 ```
 
 ---
@@ -81,7 +81,7 @@ npx @keshavsoft/json-to-html-zero card.json
 ## Programmatic Usage (ES Modules)
 
 ```javascript
-import jsonToHtml, { returnString } from "@keshavsoft/json-to-html-zero";
+import jsonToHtml, { returnString } from "json-to-html-zero";
 
 const spec = {
   tagName: "table",
@@ -126,8 +126,9 @@ const indentedHtml = returnString(spec, 4);
 
 ```javascript
 // Target specific version engines
-import { returnString as v1Compile } from "@keshavsoft/json-to-html-zero/v1";
-import { returnString as v2Compile } from "@keshavsoft/json-to-html-zero/v2";
+import { returnString as v1Compile } from "json-to-html-zero/v1";
+import { returnString as v2Compile } from "json-to-html-zero/v2";
+import { returnString as v3Compile } from "json-to-html-zero/v3";
 ```
 
 ---
