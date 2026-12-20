@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>json-to-html-zero · Monaco v2 (String + Live Render)</title>
+    <link rel="stylesheet" href="./styles/index.css">
+</head>
+
+<body>
+    <header>
+        <div class="title">json-to-html-zero · Monaco v2 (HTML String + Live Render)</div>
+        <div class="actions">
+            <a href="../../" class="btn ghost">← Docs</a>
+            <button id="convertBtnId" class="btn" type="button">Compile &amp; Render</button>
+            <button id="copyBtnId" class="btn ghost" type="button">Copy HTML</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="pane">
+            <div class="pane-bar">
+                <span>Input JSON Spec</span>
+                <span id="jsonStatusId">Valid JSON</span>
+            </div>
+            <div id="jsonEditorId" class="editor"></div>
+        </section>
+
+        <section class="pane pane-last">
+            <div class="split-right">
+                <div class="sub-pane">
+                    <div class="pane-bar">
+                        <span>Compiled HTML String (window.ks.jsonToHtml)</span>
+                        <span id="htmlStatusId">Ready</span>
+                    </div>
+                    <div id="htmlEditorId" class="editor"></div>
+                </div>
+
+                <div class="sub-pane sub-pane-last">
+                    <div class="pane-bar">
+                        <span>Live Rendered Preview (Bootstrap 5)</span>
+                        <span id="previewStatusId">iframe srcdoc</span>
+                    </div>
+                    <iframe id="previewFrameId" class="preview-frame" title="HTML Live Preview" sandbox="allow-scripts"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="../../dist/min.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

@@ -30,6 +30,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
+    "build:dist": "node scripts/build-dist.mjs",
     "sample:table": "node samples/table/build.js",
     "sample:card": "node samples/card/build.js",
     "sample:v2": "node samples/v2/build.js"
